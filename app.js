@@ -16,8 +16,8 @@ burger.onclick=()=>setMenu(!document.body.classList.contains('open'));
 menu.onclick=e=>{if(e.target===menu||e.target.closest('a'))setMenu(false)};
 addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
 /* scroll */
-const head=$('header'),par=$('[data-par]');let last=0;
-addEventListener('scroll',()=>{const y=scrollY;head.classList.toggle('solid',y>20);head.classList.toggle('hide',y>last&&y>400);last=y;
+const head=$('header'),par=$('[data-par]');let last=0;head.classList.add('onpour');
+addEventListener('scroll',()=>{const y=scrollY;const over=y<$('.pour').offsetHeight-60;head.classList.toggle('onpour',over);head.classList.toggle('solid',!over);head.classList.toggle('hide',y>last&&y>400);last=y;
   if(par&&!calm){const r=par.parentElement.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){const k=(r.top+r.height/2-innerHeight/2)/innerHeight;par.style.transform=`translateY(${k*-9}%)`}}},{passive:true});
 /* apariciones: se observa el contenedor porque un elemento recortado no cuenta como visible */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;(e.target._kids||[]).forEach(k=>k.classList.add('in'));io.unobserve(e.target)}),{rootMargin:'0px 0px -8% 0px'});
