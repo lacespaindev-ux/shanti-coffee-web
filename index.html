@@ -3,23 +3,21 @@
 <meta name="description" content="Café de especialidad tostado en casa, focaccias de masa madre y dulces artesanales en La Arena, Gijón."><meta name="theme-color" content="#34368a">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=6">
 <script>if(!sessionStorage.getItem('shanti'))document.documentElement.classList.add('loading')</script></head><body>
-<div id="loader" aria-hidden="true">
-<svg viewBox="0 0 120 120" class="cup"><defs><clipPath id="c"><path d="M28 50h56v18a28 28 0 0 1-56 0z"/></clipPath></defs>
-<g clip-path="url(#c)"><rect class="liq" x="28" y="50" width="56" height="46"/></g>
-<path class="ln" d="M28 50h56v18a28 28 0 0 1-56 0zM84 56h5a10 10 0 0 1 0 20h-7M18 104h76"/>
-<path class="steam" d="M46 40c-6-8 6-12 0-22M58 40c-6-8 6-12 0-22M70 40c-6-8 6-12 0-22"/></svg>
-<div class="lname"><span>SHANTI</span><span>COFFEE</span></div><div class="pct"><b id="pct">0</b>%</div></div>
+<div id="loader" aria-hidden="true"><div class="lname"><span><i>SHANTI</i></span><span><i>COFFEE</i></span></div><p>Gijón · Café de especialidad</p><div class="line"></div></div>
 
 <header><a class="logo" href="#top">SHANTI<br>COFFEE</a><button id="burger" aria-expanded="false" aria-controls="menu">Menú<i></i></button></header>
 <nav id="menu" aria-hidden="true"><a href="#casa">La casa</a><a href="#carta">Carta</a><a href="#vitrina">Vitrina</a><a href="#opiniones">Opiniones</a><a href="#visita">Visítanos</a><a class="ig" href="https://www.instagram.com/shanticoffee_/" target="_blank" rel="noopener">Instagram ↗</a></nav>
 
 <main id="top">
 <section class="hero">
-<div class="pour" aria-hidden="true"><img src="img/pour.jpg" alt="" fetchpriority="high"><canvas></canvas></div>
+<div class="stage" aria-hidden="true">
+<div class="col a"><div class="slide on"><img src="img/dos-tazas.jpg" alt="" fetchpriority="high"></div><div class="slide"><img src="img/vertido.jpg" alt=""></div><div class="slide"><img src="img/grano.jpg" alt=""></div></div>
+<div class="col b"><div class="slide on"><img src="img/barra.jpg" alt="" ></div><div class="slide"><img src="img/bandeja.jpg" alt="" ></div><div class="slide"><img src="img/latte.jpg" alt="" ></div></div>
+</div>
 <div class="htext"><p class="eyebrow">Café de especialidad · La Arena, Gijón</p>
-<h1><span class="w"><span style="--i:0">Café</span></span> <span class="w"><span style="--i:1">tostado</span></span> <span class="w"><span style="--i:2">aquí,</span></span> <em><span class="w"><span style="--i:0">sin</span></span> <span class="w"><span style="--i:1">prisa.</span></span></em></h1>
+<h1><span class="w"><span style="--i:0">Café</span></span> <span class="w"><span style="--i:1">tostado</span></span> <span class="w"><span style="--i:2">aquí,</span></span><br><em><span class="w"><span style="--i:3">sin</span></span> <span class="w"><span style="--i:4">prisa.</span></span></em></h1>
 <div class="cta"><a class="btn fill" href="#carta">Ver la carta</a><a class="btn" href="#visita">Cómo venir</a></div></div>
 
 <div class="info"><a href="#visita"><b class="state"><i></i><span id="estado">Horario</span></b><small id="hasta">L–V 9–16 · S–D 10–16</small></a><a href="https://www.google.com/maps/place/Shanti+Coffee/@43.5365059,-5.6495491,17z/data=!4m6!3m5!1s0xd367da118afd3d9:0x6d3e3c1f7a8e011d!8m2!3d43.5365059!4d-5.6495491!16s%2Fg%2F11khcx7qs5" target="_blank" rel="noopener"><b>Cómo llegar ↗</b><small>Carlos III, esq. Felipe V</small></a><a href="#opiniones"><b>4,7 ★</b><small>678 reseñas en Google</small></a></div>
@@ -29,15 +27,17 @@
 
 <section class="casa" id="casa">
 <p class="eyebrow rv">La casa</p>
-<h2 class="rv">Ross y Óscar cocinan cada mañana. El café lo <em>tuestan ellos.</em></h2>
-<div class="duo"><figure class="rv clip"><img src="img/ross-oscar.jpg" alt="Ross y Óscar detrás de la barra" loading="lazy"></figure>
-<figure class="rv clip low"><img src="img/grano.jpg" alt="Café en grano en la tolva del molino" loading="lazy"></figure></div>
-<ol class="steps"><li class="rv"><img src="img/planta.png" alt="" class="draw"><b>Se tuesta</b><p>Orígenes de especialidad tostados en casa.</p></li>
-<li class="rv"><img src="img/mano.png" alt="" class="draw"><b>Se sirve</b><p>Espresso, filtro del día o leche bien texturizada.</p></li>
-<li class="rv"><img src="img/tomate.png" alt="" class="draw"><b>Se cocina</b><p>Tostadas y focaccias de masa madre hechas al momento.</p></li></ol>
+<h2 class="say" data-words>Ross y Óscar cocinan cada mañana. El café lo tuestan ellos, y se sirve sin correr, en una esquina azul de La Arena.</h2>
+<div class="duo"><figure class="rv clip"><img src="img/ross-oscar.jpg" alt="Ross y Óscar en Shanti" loading="lazy" data-par></figure>
+<figure class="rv clip low"><img src="img/vertido.jpg" alt="Sirviendo un latte en Shanti" loading="lazy" data-par></figure></div>
 </section>
 
-<figure class="full"><img src="img/barra.jpg" alt="Preparando un café en la barra" loading="lazy" data-par></figure>
+<section class="oficio">
+<div class="shots" aria-hidden="true"><div class="shot on"><img src="img/grano.jpg" alt="" loading="lazy"></div><div class="shot"><img src="img/dos-tazas.jpg" alt="" loading="lazy"></div><div class="shot"><img src="img/tostada.jpg" alt="" loading="lazy"></div></div>
+<ol><li><figure class="rv clip"><img src="img/grano.jpg" alt="Café en grano en la tolva del molino" loading="lazy"></figure><span class="n">01</span><h3>Se tuesta</h3><p>Orígenes de especialidad, tostados en casa. El nombre de cada uno está escrito en la tolva.</p></li><li><figure class="rv clip"><img src="img/dos-tazas.jpg" alt="Dos cafés sobre una bandeja azul" loading="lazy"></figure><span class="n">02</span><h3>Se sirve</h3><p>Espresso, filtro del día o leche bien texturizada, en taza de cerámica.</p></li><li><figure class="rv clip"><img src="img/tostada.jpg" alt="Tostada de masa madre" loading="lazy"></figure><span class="n">03</span><h3>Se cocina</h3><p>Tostadas y focaccias de masa madre, hechas al momento.</p></li></ol>
+</section>
+
+<div class="grow" aria-hidden="true"><div class="pin"><img src="img/terraza.jpg" alt="" loading="lazy"><p>Abrimos <em>cada día.</em></p></div></div>
 
 <section class="carta" id="carta">
 <p class="eyebrow rv">Carta</p><h2 class="rv">Para desayunar <em>como toca.</em></h2>
@@ -46,22 +46,22 @@
 <p class="note">Cocina: entre semana de 9 a 15:30, sábados, domingos y festivos de 10 a 15. Pedidos en barra. Pregunta por los alérgenos.</p>
 </section>
 
-<section class="vitrina" id="vitrina">
-<div class="vhead"><img src="img/rollo.png" alt="" class="draw rv"><p class="eyebrow rv">Vitrina</p><h2 class="rv">Lo que haya hoy, <em>recién hecho.</em></h2></div>
+<section class="vitrina" id="vitrina"><div class="vpin">
+<div class="vhead"><p class="eyebrow rv">Vitrina</p><h2 class="rv">Lo que haya hoy, <em>recién hecho.</em></h2></div>
 <div class="track">
 <figure><img src="img/rolls.jpg" alt="Rollos de canela" loading="lazy"><figcaption>Rollos de canela</figcaption></figure>
 <figure><img src="img/vitrina.jpg" alt="Cookies en la vitrina de Shanti" loading="lazy"><figcaption>Cookies</figcaption></figure>
 <figure><img src="img/tarta.jpg" alt="Tarta de queso con frutos rojos" loading="lazy"><figcaption>Tarta de queso</figcaption></figure>
 <figure><img src="img/latte.jpg" alt="Latte art" loading="lazy"><figcaption>Y algo para mojar</figcaption></figure>
 <figure><img src="img/taza.jpg" alt="Café visto desde arriba" loading="lazy"><figcaption>Doble espresso de origen</figcaption></figure>
-</div></section>
+</div><div class="bar"><i></i></div></div></section>
 
 <section class="ops" id="opiniones"><p class="eyebrow rv">Opiniones</p>
 <h2 class="rv"><span data-count="4.7">4,7</span> <em>de 5 en Google</em></h2>
 <div class="tickets"><button class="ticket" data-n="Laura García Rendueles" data-w="Hace 5 meses" data-x="Si eres amante del café de especialidad, Shanti es una parada obligatoria en Gijón. El café está espectacular, preparado con muchísimo cariño y con una calidad excelente! Y siempre puedes pedirte algo para comer porque todo está delicioso y hecho por ellos mismos :) Además el personal es super amable! 💙"><span class="st">★★★★★</span><q>Parada obligatoria en Gijón.</q><small>Laura García Rendueles · hace 5 meses</small><u>Leer entera</u></button><button class="ticket" data-n="Melissa Pitti" data-w="Hace 5 meses" data-x="Todo en este lugar tiene un sabor delicioso, el café, el matcha latte, la focaccia, las tostas. Ambiente super agradable, la atención es encantadora. Presentación de la comida de 10. Totalmente recomendable, repetiremos!!"><span class="st">★★★★★</span><q>Presentación de la comida de 10.</q><small>Melissa Pitti · hace 5 meses</small><u>Leer entera</u></button><button class="ticket" data-n="Tatiana Fernández" data-w="Hace 2 meses" data-x="Fuimos a por un café y, como suele pasar en estos casos, terminamos montándonos un desayuno 😂. Tostada, focaccia y unos cafés espectaculares. Todo buenísimo y con una presentación preciosa. El lugar es tranquilo y muy bonito! Y los trabajadores muy amables! Santi Coffee, nos has ganado. Volveremos… aunque prometamos ir solo a tomar café. ☕️😂❤️"><span class="st">★★★★★</span><q>Unos cafés espectaculares.</q><small>Tatiana Fernández · hace 2 meses</small><u>Leer entera</u></button><button class="ticket" data-n="Marcelino Muñoz" data-w="Hace 3 meses" data-x="Excelente sitio para tomar el desayuno o disfrutar de un buen café, excelente atención, se nota la dedicación en cada plato que sirven, los productos son super frescos y lo notas al disfrutar de ellos, las galletas que tienen allí son una bomba de sabor, no te vayas sin probarlas. Y el café estás muy bueno! Volveré sin duda alguna!"><span class="st">★★★★★</span><q>Las galletas son una bomba de sabor.</q><small>Marcelino Muñoz · hace 3 meses</small><u>Leer entera</u></button><button class="ticket" data-n="Zuzana F." data-w="Hace un mes" data-x="Probamos dos de las bebidas especiales de Shanti Coffee, un matcha y un chocolate caliente. Las dos estaban riquísimas, cada una con su toque especial. La presentación, espectacular, con un dibujo en la espuma del matcha y una estrella de anís sobre el chocolate. Se nota el cariño con el que las preparan. ¡Muy recomendable!"><span class="st">★★★★★</span><q>Se nota el cariño.</q><small>Zuzana F. · hace un mes</small><u>Leer entera</u></button></div></section>
 
 <section class="visita" id="visita">
-<figure class="rv clip"><img src="img/terraza.jpg" alt="Fachada azul de Shanti Coffee" loading="lazy"></figure>
+<figure class="rv clip"><img src="img/fachada.jpg" alt="Fachada azul de Shanti Coffee" loading="lazy"></figure>
 <div class="vinfo"><p class="eyebrow rv">Visítanos</p><h2 class="rv">La esquina <em>azul.</em></h2>
 <p class="rv">C. Carlos III, esquina C. Felipe V, 5<br>33204 Gijón</p>
 <dl class="rv"><div data-d="1 2 3 4 5"><dt>Lunes a viernes</dt><dd>9:00 – 16:00</dd></div><div data-d="6 0"><dt>Sábado y domingo</dt><dd>10:00 – 16:00</dd></div></dl>
@@ -70,7 +70,7 @@
 <div class="map"><iframe title="Mapa de Shanti Coffee" loading="lazy" src="https://www.google.com/maps?q=43.5365059,-5.6495491(Shanti+Coffee)&z=17&output=embed"></iframe></div>
 </section>
 </main>
-<footer><div class="big" aria-hidden="true">SHANTI<br>COFFEE</div><p>Web de muestra preparada por <a href="https://lacedev.com" target="_blank" rel="noopener">Lace</a> para Shanti Coffee. Fotos de su Instagram; la escena del café, la focaccia y los rollos son imágenes ilustrativas.</p></footer>
+<footer><div class="big" aria-hidden="true"><span>SHANTI</span><span>COFFEE</span></div><p>Web de muestra preparada por <a href="https://lacedev.com" target="_blank" rel="noopener">Lace</a> para Shanti Coffee. Fotos de su Instagram; la focaccia y los rollos son imágenes ilustrativas.</p></footer>
 
 <dialog id="rv"><button class="x" aria-label="Cerrar">✕</button><p class="st">★★★★★</p><blockquote></blockquote><p class="who"></p><a href="https://www.google.com/maps/place/Shanti+Coffee/@43.5365059,-5.6495491,17z/data=!4m6!3m5!1s0xd367da118afd3d9:0x6d3e3c1f7a8e011d!8m2!3d43.5365059!4d-5.6495491!16s%2Fg%2F11khcx7qs5" target="_blank" rel="noopener">Ver todas en Google ↗</a></dialog>
-<script src="pour.js?v=2"></script><script src="app.js?v=2"></script></body></html>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js"></script><script src="app.js?v=5"></script></body></html>
