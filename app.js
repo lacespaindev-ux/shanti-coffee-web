@@ -4,11 +4,14 @@ const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelecto
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* loader */
 function ready(){document.body.classList.add('ready')}
-if(root.classList.contains('loading')&&root.classList.contains('gl')&&!calm){
-  let done=false;const fin=()=>{if(done)return;done=true;sessionStorage.setItem('shanti','1');ready();root.classList.remove('loading')};
-  addEventListener('cupdone',fin);setTimeout(fin,12000);
-}else if(root.classList.contains('loading')){
-  setTimeout(()=>{$('#loader').classList.add('out');sessionStorage.setItem('shanti','1');setTimeout(ready,300);setTimeout(()=>root.classList.remove('loading'),1150)},calm?100:2000);
+if(root.classList.contains('loading')){
+  const t0=performance.now(),need3d=root.classList.contains('gl')&&!calm;let ok=!need3d,opened=false;
+  const open=()=>{if(!ok||opened)return;opened=true;window.__lt&&__lt(100);
+    const wait=()=>{if((window.__lshown||100)<99.5)return setTimeout(wait,60);
+      setTimeout(()=>{$('#loader').classList.add('out');setTimeout(ready,300);setTimeout(()=>{root.classList.remove('loading');clearInterval(window.__lsp)},1150)},Math.max(150,1400-(performance.now()-t0)))};wait()};
+  addEventListener('cupready',()=>{ok=true;open()});
+  if(!need3d)addEventListener('load',open);
+  setTimeout(()=>{ok=true;open()},12000);
 }else requestAnimationFrame(()=>requestAnimationFrame(ready));
 /* scroll suave */
 const lenis=(!calm&&window.Lenis)?new Lenis({autoRaf:true,lerp:.085,anchors:true}):null;

@@ -25,7 +25,7 @@ function cupScene(){
   box.appendChild(r.domElement);
   const scene=new THREE.Scene(),pm=new THREE.PMREMGenerator(r);scene.environment=pm.fromScene(new RoomEnvironment(),.03).texture;
   const cam=new THREE.PerspectiveCamera(30,1,.05,100),aniso=r.capabilities.getMaxAnisotropy();
-  const TL=new THREE.TextureLoader(),T=(u,rep)=>{const t=TL.load('img/3d/'+u+'?v=1',()=>{loaded++;if(loaded===4)start()});t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=aniso;if(rep){t.wrapS=THREE.RepeatWrapping;t.repeat.set(rep,1)}return t};
+  const TL=new THREE.TextureLoader(),T=(u,rep)=>{const t=TL.load('img/3d/'+u+'?v=1',()=>{loaded++;window.__lt&&__lt(50+loaded*9);if(loaded===4)start()});t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=aniso;if(rep){t.wrapS=THREE.RepeatWrapping;t.repeat.set(rep,1)}return t};
   const key=new THREE.DirectionalLight(0xfff1de,2.6);key.position.set(-3.5,6,4);scene.add(key);
   const rim=new THREE.DirectionalLight(0xb4b8ff,1.3);rim.position.set(4,2.5,-5);scene.add(rim);
   const fill=new THREE.DirectionalLight(0xffd9b0,.5);fill.position.set(3,1,5);scene.add(fill);
@@ -43,7 +43,7 @@ function cupScene(){
   const handle=new THREE.Mesh(new THREE.TubeGeometry(hc,64,.072,14),ceram);handle.scale.z=1.45;
   /* café */
   const cy=1.13,coffee=new THREE.Mesh(new THREE.CircleGeometry(ro(cy)-th+.004,96),new THREE.MeshStandardMaterial({map:T('latte-shanti.webp'),roughness:.6,envMapIntensity:.3,transparent:true}));
-  coffee.rotation.x=-Math.PI/2;coffee.position.y=cy;coffee.rotation.z=.5;
+  coffee.rotation.x=-Math.PI/2;coffee.position.y=cy;coffee.rotation.z=.5+Math.PI;
   const cup=new THREE.Group();cup.add(cupM,handle,coffee);handle.rotation.y=-.75;handle.position.set(0,0,0);
   /* plato */
   const S=[[0,0],[.62,0],[.66,.015],[.68,.05],[.72,.06],[1.0,.09],[1.4,.17],[1.6,.24],[1.66,.27],[1.67,.3],[1.64,.315],[1.58,.3],[1.36,.23],[.98,.15],[.72,.115],[.6,.11],[0,.11]].map(([x,y])=>new THREE.Vector2(x,y));
@@ -63,12 +63,13 @@ function cupScene(){
   const csh=new THREE.Mesh(new THREE.PlaneGeometry(1.55,1.55),new THREE.MeshBasicMaterial({map:shd.material.map,transparent:true,depthWrite:false,opacity:.8}));csh.rotation.x=-Math.PI/2;csh.position.set(.08,.116,-.05);all.add(csh);
   /* textos */
   const caps=[...sec.querySelectorAll('.cap')],bar=sec.querySelector('.prog i'),cue=sec.querySelector('.cue');
-  const first=document.documentElement.classList.contains('loading')&&!calm;let loaded=0,W=1,Hh=1,live=false,mx=0,my=0,sx=0,sy=0,t0=0,go=false,narrow=false;
+  const first=false;window.__lt&&__lt(45);let loaded=0,W=1,Hh=1,live=false,mx=0,my=0,sx=0,sy=0,t0=0,go=false,narrow=false;
   function size(){W=box.clientWidth;Hh=box.clientHeight;narrow=W/Hh<.9;r.setPixelRatio(DPR);r.setSize(W,Hh,false);cam.aspect=W/Hh;cam.updateProjectionMatrix()}
   new ResizeObserver(size).observe(box);size();
   addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1},{passive:true});
   let ok=false,vis=true;onScreen(sec,v=>{vis=v;live=v&&ok;if(live)requestAnimationFrame(loop)});
-  function start(){r.compile(scene,cam);ok=true;live=vis;if(first){go=true;t0=performance.now();box.classList.add('on');if(live)requestAnimationFrame(loop);return}const wait=setInterval(()=>{if(document.body.classList.contains('ready')){clearInterval(wait);go=true;t0=performance.now();box.classList.add('on')}},50);if(live)requestAnimationFrame(loop)}
+  function start(){(r.compileAsync?r.compileAsync(scene,cam):Promise.resolve(r.compile(scene,cam))).catch(()=>{}).then(()=>{frame(performance.now());dispatchEvent(new Event('cupready'));go0()})}
+  function go0(){ok=true;live=vis;const wait=setInterval(()=>{if(document.body.classList.contains('ready')){clearInterval(wait);go=true;t0=performance.now();box.classList.add('on')}},50);if(live)requestAnimationFrame(loop)}
   const L=(a,b,t)=>a+(b-a)*t,tgt=new THREE.Vector3();
   let spin0=-1,armed=true,sent=false;const SPIN=2200,D=4.2,io3=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
   function frame(t,forceP){
@@ -99,6 +100,8 @@ function cupScene(){
   }
   let fc=0,acc=0,lt=0;function loop(t){if(!live)return;frame(t);if(lt&&DPR>1){acc+=t-lt;if(++fc===40){if(acc/40>22){DPR=1;size()}fc=0;acc=0}}lt=t;requestAnimationFrame(loop)}
   window.__cup=p=>{go=true;t0=-1e6;frame(performance.now(),p)};
+  window.__sprite=a=>{live=false;cam.clearViewOffset();const th=.5,ph=1.02,d=9.5;tgt.set(0,.58,0);cam.position.set(d*Math.sin(ph)*Math.sin(th),tgt.y+d*Math.cos(ph),d*Math.sin(ph)*Math.cos(th));cam.up.set(0,1,0);cam.lookAt(tgt);
+    all.position.y=0;all.rotation.y=a;shd.visible=false;sMats.forEach(m=>m.uniforms.o.value=0);r.render(scene,cam);return r.domElement.toDataURL('image/png')};
   window.__intro=sec=>{live=false;const n=performance.now();t0=n-sec*1000;frame(n,0)};
 }
 
@@ -194,5 +197,5 @@ function tilt(){
   },{passive:true});
 }
 
-if(!hasGL){document.documentElement.classList.add('no3d')}
+if(!hasGL){document.documentElement.classList.add('no3d');dispatchEvent(new Event('cupready'))}
 else{document.documentElement.classList.add('has3d');cupScene();ring();tilt()}
