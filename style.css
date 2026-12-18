@@ -291,6 +291,8 @@ body.open .fab{opacity:0;pointer-events:none}
 /* entrada con la taza */
 header,.cue{transition:opacity .8s,background .3s,transform .4s var(--ease),color .3s}
 
-.lcup{width:min(170px,42vw);aspect-ratio:1;background:url(img/3d/loader-taza.webp?v=2) 0 0/600% 600% no-repeat;animation:fade .8s both}
+.lcup{width:min(170px,42vw);aspect-ratio:1;background:url(img/3d/loader-taza.webp?v=3) 0 0/600% 600% no-repeat;animation:fade .8s both}
 #loader p{animation:none;opacity:.8}#loader p b{font-weight:600;display:inline-block;min-width:2.2ch;text-align:right}
 #loader .line::after{display:none}#loader .line i{position:absolute;inset:0;background:#fff;transform-origin:0 50%;transform:scaleX(0)}
+
+.vinfo .tel a{font-size:clamp(26px,2.6vw,36px);font-weight:300;color:var(--az);border-bottom:1px solid currentColor}

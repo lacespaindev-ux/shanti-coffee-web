@@ -1,5 +1,5 @@
 /* contacto: pon aquí el WhatsApp (solo números, con prefijo 34) y la página de Facebook */
-const CONTACTO={whatsapp:'',facebook:''};
+const CONTACTO={whatsapp:'34611629675',facebook:''};
 const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)],root=document.documentElement;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* loader */

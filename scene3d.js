@@ -18,6 +18,25 @@ void main(){vec2 uv=vUv;float y=uv.y;vec2 q=vec2(uv.x*2.2+seed,y*2.6-t*.32);
 float w=fbm(q+vec2(fbm(q*1.3+t*.1)*1.4,0.));float x=uv.x-.5+(w-.5)*.55*y;
 float band=smoothstep(.22,.0,abs(x))*smoothstep(.12,.42,y)*smoothstep(1.,.55,y);
 float a=band*smoothstep(.35,.9,fbm(q*1.1+vec2(0.,-t*.25)))*o;gl_FragColor=vec4(vec3(1.),a*.32);}`;
+
+/* cucharilla de café: cuenco cóncavo, cuello fino y mango que se ensancha y se curva */
+function spoonGeo(){
+  const NU=160,NV=28,x0=-.17,x1=.95,xc=-.01,a=.16,b=.105;
+  const ss=(e0,e1,x)=>{const t=clamp((x-e0)/(e1-e0));return t*t*(3-2*t)};
+  const smax=(p,q,k)=>{const h=clamp(.5+.5*(p-q)/k);return q+(p-q)*h+k*h*(1-h)};
+  const W=x=>{const bw=b*Math.sqrt(Math.max(0,1-((x-xc)/a)**2));let hw=x<.05?0:(.017+(.052-.017)*ss(.3,.84,x))*ss(.05,.12,x);
+    if(x>.885)hw*=Math.sqrt(Math.max(0,1-((x-.885)/.065)**2));return x<.05?bw:smax(bw,hw,.012)};
+  const Z=(x,y)=>{const r2=((x-xc)/a)**2+(y/b)**2;let z=r2<1?-.042*(1-r2)*(1-.25*r2):0;z+=.15*Math.pow(ss(.12,.95,x),1.4)-.012*ss(.05,.2,x)*(1-ss(.2,.4,x));return z};
+  const T=x=>.011+.006*ss(.1,.5,x);
+  const pos=[],idx=[],row=NV+1;
+  for(const side of [1,-1])for(let i=0;i<=NU;i++){const u=i/NU,x=x0+(x1-x0)*(.5-.5*Math.cos(Math.PI*u)),w=W(x);
+    for(let j=0;j<=NV;j++){const v=-1+2*j/NV,y=v*w;pos.push(x,y,Z(x,y)+side*T(x)/2*(1-.6*v*v*v*v*0))}}
+  const off=(NU+1)*row;
+  for(let i=0;i<NU;i++)for(let j=0;j<NV;j++){const p=i*row+j;idx.push(p,p+row,p+1,p+1,p+row,p+row+1);const q=off+p;idx.push(q,q+1,q+row,q+1,q+row+1,q+row)}
+  for(let i=0;i<NU;i++)for(const j of [0,NV]){const a1=i*row+j,a2=(i+1)*row+j,b1=off+a1,b2=off+a2;if(j===0)idx.push(a1,b1,a2,a2,b1,b2);else idx.push(a1,a2,b1,a2,b2,b1)}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();
+  g.rotateX(-Math.PI/2);return g;
+}
 function cupScene(){
   const sec=$('.hero3'),box=$('#cup3');if(!sec||!box)return;
   const r=new THREE.WebGLRenderer({antialias:devicePixelRatio<2,alpha:true,powerPreference:'high-performance'});
@@ -51,10 +70,10 @@ function cupScene(){
   const saucer=new THREE.Mesh(new THREE.LatheGeometry(new THREE.SplineCurve(S).getPoints(90),96),new THREE.MeshStandardMaterial({map:gm,roughness:.2,metalness:0,envMapIntensity:.55}));
   cup.position.y=.11;
   /* cucharilla */
-  const sp=new THREE.Group(),steel=new THREE.MeshStandardMaterial({color:0xd8dbe6,metalness:1,roughness:.18});
-  const stem=new THREE.Mesh(new THREE.CapsuleGeometry(.04,.7,8,24),steel);stem.rotation.z=Math.PI/2;stem.scale.z=.45;stem.position.x=.56;
-  const bowl=new THREE.Mesh(new THREE.SphereGeometry(.15,40,24),steel);bowl.scale.set(1.3,.28,.85);bowl.rotation.z=-.36;
-  sp.add(stem,bowl);sp.position.set(.94,.215,.47);sp.rotation.order='YXZ';sp.rotation.set(0,-.4636,.36);
+  const steel=new THREE.MeshStandardMaterial({color:0xe4e6ee,metalness:1,roughness:.13,envMapIntensity:1.4,side:THREE.DoubleSide});
+  const sp=new THREE.Mesh(spoonGeo(),steel);sp.scale.setScalar(1.75);
+  { const ang=-.12,R0=1.1,px=Math.sin(ang)*R0,pz=Math.cos(ang)*R0,dx=-Math.cos(ang-.1),dz=Math.sin(ang-.1);
+    sp.position.set(px,.262,pz);sp.rotation.order='YXZ';sp.rotation.set(0,-Math.atan2(dz,dx),.05);window.__sp=sp }
   /* vapor */
   const steam=new THREE.Group();const sMats=[0,1].map(i=>new THREE.ShaderMaterial({vertexShader:steamVS,fragmentShader:steamFS,transparent:true,depthWrite:false,uniforms:{t:{value:0},o:{value:1},seed:{value:i*3.7}}}));
   sMats.forEach((m,i)=>{const p=new THREE.Mesh(new THREE.PlaneGeometry(1.3,2.6),m);p.position.set((i-.5)*.26,1.25+1.3,(i-.5)*.1);steam.add(p)});
@@ -102,6 +121,7 @@ function cupScene(){
   window.__cup=p=>{go=true;t0=-1e6;frame(performance.now(),p)};
   window.__sprite=a=>{live=false;cam.clearViewOffset();const th=.5,ph=1.02,d=9.5;tgt.set(0,.58,0);cam.position.set(d*Math.sin(ph)*Math.sin(th),tgt.y+d*Math.cos(ph),d*Math.sin(ph)*Math.cos(th));cam.up.set(0,1,0);cam.lookAt(tgt);
     all.position.y=0;all.rotation.y=a;shd.visible=false;sMats.forEach(m=>m.uniforms.o.value=0);r.render(scene,cam);return r.domElement.toDataURL('image/png')};
+  window.__cam=(th,ph,d,tx,ty,tz,ar)=>{live=false;cam.clearViewOffset();tgt.set(tx,ty,tz);cam.position.set(tx+d*Math.sin(ph)*Math.sin(th),ty+d*Math.cos(ph),tz+d*Math.sin(ph)*Math.cos(th));cam.up.set(0,1,0);cam.lookAt(tgt);all.position.y=0;all.rotation.y=ar||0;shd.visible=true;r.render(scene,cam);return r.domElement.toDataURL('image/jpeg',.9)};
   window.__intro=sec=>{live=false;const n=performance.now();t0=n-sec*1000;frame(n,0)};
 }
 
