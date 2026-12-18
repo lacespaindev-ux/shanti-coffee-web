@@ -1,3 +1,5 @@
+/* contacto: pon aquí el WhatsApp (solo números, con prefijo 34) y la página de Facebook */
+const CONTACTO={whatsapp:'',facebook:''};
 const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)],root=document.documentElement;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* loader */
@@ -95,3 +97,9 @@ turn.addEventListener('pointermove',e=>{if(!drag)return;const now=performance.no
 const up=()=>{if(!drag)return;if(performance.now()-drag.t>80)vel=0;drag=null;idle=0};
 turn.addEventListener('pointerup',up);turn.addEventListener('pointercancel',up);
 $$('.has360').forEach(f=>f.addEventListener('click',()=>{const l=$$('.has360').map(x=>({k:x.dataset.k,n:x.dataset.n}));openView(l,$$('.has360').indexOf(f))}));
+
+/* WhatsApp flotante y redes */
+(function(){const t=encodeURIComponent('¡Hola Shanti! Os escribo desde la web.');
+  if(CONTACTO.whatsapp)$$('[data-wa]').forEach(a=>{a.href=`https://wa.me/${CONTACTO.whatsapp}?text=${t}`;a.target='_blank';a.rel='noopener'});
+  if(CONTACTO.facebook)$$('[data-fb]').forEach(a=>a.href=CONTACTO.facebook);
+  const fab=$('.fab');const f=()=>fab.classList.toggle('on',scrollY>innerHeight*.45);addEventListener('scroll',f,{passive:true});f();})();
