@@ -52,9 +52,9 @@ function cupScene(){
   cup.position.y=.11;
   /* cucharilla */
   const sp=new THREE.Group(),steel=new THREE.MeshStandardMaterial({color:0xd8dbe6,metalness:1,roughness:.18});
-  const stem=new THREE.Mesh(new THREE.CapsuleGeometry(.04,.7,8,24),steel);stem.rotation.z=Math.PI/2;stem.scale.z=.45;stem.position.x=.45;
-  const bowl=new THREE.Mesh(new THREE.SphereGeometry(.15,40,24),steel);bowl.scale.set(1.3,.28,.85);
-  sp.add(stem,bowl);sp.position.set(.95,.25,.9);sp.rotation.set(0,-.55,.06);
+  const stem=new THREE.Mesh(new THREE.CapsuleGeometry(.04,.7,8,24),steel);stem.rotation.z=Math.PI/2;stem.scale.z=.45;stem.position.x=.56;
+  const bowl=new THREE.Mesh(new THREE.SphereGeometry(.15,40,24),steel);bowl.scale.set(1.3,.28,.85);bowl.rotation.z=-.36;
+  sp.add(stem,bowl);sp.position.set(.94,.215,.47);sp.rotation.order='YXZ';sp.rotation.set(0,-.4636,.36);
   /* vapor */
   const steam=new THREE.Group();const sMats=[0,1].map(i=>new THREE.ShaderMaterial({vertexShader:steamVS,fragmentShader:steamFS,transparent:true,depthWrite:false,uniforms:{t:{value:0},o:{value:1},seed:{value:i*3.7}}}));
   sMats.forEach((m,i)=>{const p=new THREE.Mesh(new THREE.PlaneGeometry(1.3,2.6),m);p.position.set((i-.5)*.26,1.25+1.3,(i-.5)*.1);steam.add(p)});
