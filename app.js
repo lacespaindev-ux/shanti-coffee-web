@@ -30,10 +30,9 @@ function onScroll(){
   const y=scrollY,vh=innerHeight;
   const over=y<hero.offsetHeight-80;head.classList.toggle('onpour',over);head.classList.toggle('solid',!over);head.classList.toggle('hide',y>last+2&&y>hero.offsetHeight);last=y;
   let on=0;lis.forEach((li,i)=>{if(li.getBoundingClientRect().top<vh*.5)on=i});shots.forEach((s,i)=>s.classList.toggle('on',i<=on));
-  if(calm){words.forEach(w=>w.classList.add('lit'));grow.style.setProperty('--k',1);return}
+  if(calm){words.forEach(w=>w.classList.add('lit'));return}
   pars.forEach(p=>{const r=p.parentElement.getBoundingClientRect();if(r.bottom>0&&r.top<vh)p.style.transform=`translateY(${(r.top+r.height/2-vh/2)/vh*-7}%)`});
   const s=say.getBoundingClientRect(),k=clamp((vh*.85-s.top)/(s.height+vh*.35));words.forEach((w,i)=>w.classList.toggle('lit',i<k*words.length));
-  const g=grow.getBoundingClientRect();grow.style.setProperty('--k',clamp((vh*.4-g.top)/(g.height-vh*.8)).toFixed(3));
   if(dist){const p=clamp(-vit.getBoundingClientRect().top/dist);trk.style.transform=`translate3d(${-p*dist}px,0,0)`;$('.bar i').style.transform=`scaleX(${p})`}
 }
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',measure);addEventListener('load',measure);measure();
