@@ -14,7 +14,7 @@ burger.onclick=()=>setMenu(!document.body.classList.contains('open'));
 menu.onclick=e=>{if(e.target===menu||e.target.closest('a'))setMenu(false)};
 addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
 /* scroll */
-const head=$('header'),hero=$('.hero'),stage=$('.stage'),pars=$$('[data-par]'),say=$('[data-words]'),grow=$('.grow'),vit=$('.vitrina'),trk=$('.track'),lis=$$('.oficio li'),shots=$$('.shot');
+const head=$('header'),hero=$('.hero3'),pars=$$('[data-par]'),say=$('[data-words]'),grow=$('.grow'),vit=$('.vitrina'),trk=$('.track'),lis=$$('.oficio li'),shots=$$('.shot');
 say.setAttribute('aria-label',say.textContent);
 say.innerHTML=say.textContent.split(' ').map(w=>`<span aria-hidden="true">${w}</span>`).join(' ');
 const words=$$('span',say),clamp=x=>Math.max(0,Math.min(1,x));
@@ -29,7 +29,6 @@ function onScroll(){
   const over=y<hero.offsetHeight-80;head.classList.toggle('onpour',over);head.classList.toggle('solid',!over);head.classList.toggle('hide',y>last+2&&y>hero.offsetHeight);last=y;
   let on=0;lis.forEach((li,i)=>{if(li.getBoundingClientRect().top<vh*.5)on=i});shots.forEach((s,i)=>s.classList.toggle('on',i<=on));
   if(calm){words.forEach(w=>w.classList.add('lit'));grow.style.setProperty('--k',1);return}
-  if(y<vh)stage.style.transform=`translateY(${y*.22}px)`;
   pars.forEach(p=>{const r=p.parentElement.getBoundingClientRect();if(r.bottom>0&&r.top<vh)p.style.transform=`translateY(${(r.top+r.height/2-vh/2)/vh*-7}%)`});
   const s=say.getBoundingClientRect(),k=clamp((vh*.85-s.top)/(s.height+vh*.35));words.forEach((w,i)=>w.classList.toggle('lit',i<k*words.length));
   const g=grow.getBoundingClientRect();grow.style.setProperty('--k',clamp((vh*.4-g.top)/(g.height-vh*.8)).toFixed(3));
