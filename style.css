@@ -287,3 +287,9 @@ body.open .fab{opacity:0;pointer-events:none}
 
 .grow .pin{clip-path:none}.grow img{transform:none}
 #rc{touch-action:pan-y}
+
+/* entrada con la taza */
+html.gl #loader{display:none!important}
+html.gl.loading header,html.gl.loading .cap,html.gl.loading .cue,html.gl.loading .fab{opacity:0;pointer-events:none}
+header,.cue{transition:opacity .8s,background .3s,transform .4s var(--ease),color .3s}
+html.gl.loading #cup3{transition:opacity .6s}

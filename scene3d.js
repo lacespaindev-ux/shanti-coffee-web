@@ -42,8 +42,8 @@ function cupScene(){
   const hc=new THREE.CatmullRomCurve3([[.9,1.06],[1.22,1.08],[1.38,.88],[1.3,.6],[1.06,.42],[.72,.36]].map(([x,y])=>new THREE.Vector3(x,y,0)));
   const handle=new THREE.Mesh(new THREE.TubeGeometry(hc,64,.072,14),ceram);handle.scale.z=1.45;
   /* café */
-  const cy=1.13,coffee=new THREE.Mesh(new THREE.CircleGeometry(ro(cy)-th+.004,96),new THREE.MeshStandardMaterial({map:T('latte.webp'),roughness:.6,envMapIntensity:.3,transparent:true}));
-  coffee.rotation.x=-Math.PI/2;coffee.position.y=cy;coffee.rotation.z=-Math.PI/2;
+  const cy=1.13,coffee=new THREE.Mesh(new THREE.CircleGeometry(ro(cy)-th+.004,96),new THREE.MeshStandardMaterial({map:T('latte-shanti.webp'),roughness:.6,envMapIntensity:.3,transparent:true}));
+  coffee.rotation.x=-Math.PI/2;coffee.position.y=cy;coffee.rotation.z=.5;
   const cup=new THREE.Group();cup.add(cupM,handle,coffee);handle.rotation.y=-.75;handle.position.set(0,0,0);
   /* plato */
   const S=[[0,0],[.62,0],[.66,.015],[.68,.05],[.72,.06],[1.0,.09],[1.4,.17],[1.6,.24],[1.66,.27],[1.67,.3],[1.64,.315],[1.58,.3],[1.36,.23],[.98,.15],[.72,.115],[.6,.11],[0,.11]].map(([x,y])=>new THREE.Vector2(x,y));
@@ -63,29 +63,35 @@ function cupScene(){
   const csh=new THREE.Mesh(new THREE.PlaneGeometry(1.55,1.55),new THREE.MeshBasicMaterial({map:shd.material.map,transparent:true,depthWrite:false,opacity:.8}));csh.rotation.x=-Math.PI/2;csh.position.set(.08,.116,-.05);all.add(csh);
   /* textos */
   const caps=[...sec.querySelectorAll('.cap')],bar=sec.querySelector('.prog i'),cue=sec.querySelector('.cue');
-  let loaded=0,W=1,Hh=1,live=false,mx=0,my=0,sx=0,sy=0,t0=0,go=false,narrow=false;
+  const first=document.documentElement.classList.contains('loading')&&!calm;let loaded=0,W=1,Hh=1,live=false,mx=0,my=0,sx=0,sy=0,t0=0,go=false,narrow=false;
   function size(){W=box.clientWidth;Hh=box.clientHeight;narrow=W/Hh<.9;r.setPixelRatio(DPR);r.setSize(W,Hh,false);cam.aspect=W/Hh;cam.updateProjectionMatrix()}
   new ResizeObserver(size).observe(box);size();
   addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1},{passive:true});
   let ok=false,vis=true;onScreen(sec,v=>{vis=v;live=v&&ok;if(live)requestAnimationFrame(loop)});
-  function start(){r.compile(scene,cam);ok=true;live=vis;const wait=setInterval(()=>{if(document.body.classList.contains('ready')){clearInterval(wait);go=true;t0=performance.now();box.classList.add('on')}},50);if(live)requestAnimationFrame(loop)}
+  function start(){r.compile(scene,cam);ok=true;live=vis;if(first){go=true;t0=performance.now();box.classList.add('on');if(live)requestAnimationFrame(loop);return}const wait=setInterval(()=>{if(document.body.classList.contains('ready')){clearInterval(wait);go=true;t0=performance.now();box.classList.add('on')}},50);if(live)requestAnimationFrame(loop)}
   const L=(a,b,t)=>a+(b-a)*t,tgt=new THREE.Vector3();
-  let spin0=-1,armed=true;const SPIN=2200;
+  let spin0=-1,armed=true,sent=false;const SPIN=2200,D=4.2,io3=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
   function frame(t,forceP){
-    const e=go?(t-t0)/1000:0,k=calm?1:ease(e/1.9);
+    const e=go?(t-t0)/1000:0,k=calm||first?1:ease(e/1.9);
     const b=sec.getBoundingClientRect(),p=forceP!=null?forceP:clamp(-b.top/Math.max(1,b.height));
     /* al empezar a bajar: una vuelta completa, sola */
-    if(p>.01&&armed&&go&&!calm){armed=false;spin0=t}
+    const intro=first&&e<D;if(first&&e>=D&&!sent){sent=true;dispatchEvent(new Event('cupdone'))}
+    if(p>.01&&armed&&go&&!calm&&!intro){armed=false;spin0=t}
     if(p<.002&&spin0>=0&&t-spin0>SPIN){armed=true;spin0=-1}
     const sp=spin0>=0?Math.PI*2*(1-Math.pow(1-clamp((t-spin0)/SPIN),3)*(1)) :0;
     const spinA=spin0>=0?Math.PI*2*(function(x){return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2})(clamp((t-spin0)/SPIN)):0;
     sx+=(mx-sx)*.05;sy+=(my-sy)*.05;
-    const theta=.5+(1-k)*1.4+sx*.18,phi=L(1.08,.6,p)-sy*.06,dist=(narrow?11.5:7.2)-p*1.2+(1-k)*3;
-    tgt.set(0,.62+p*.3,0);
-    cam.position.set(tgt.x+dist*Math.sin(phi)*Math.sin(theta),tgt.y+dist*Math.cos(phi),tgt.z+dist*Math.sin(phi)*Math.cos(theta));cam.lookAt(tgt);
-    if(narrow)cam.setViewOffset(W,Hh,0,Hh*.17-Hh*.25*p,W,Hh);else cam.setViewOffset(W,Hh,-W*.2,-Hh*.2*p,W,Hh);
-    all.position.y=(1-k)*1.2;all.rotation.y=(1-k)*-1.5+(calm?0:e*.12)+spinA;
-    sMats.forEach(m=>{m.uniforms.t.value=e;m.uniforms.o.value=k*(1-p*.6)});
+    /* entrada: vista cenital del café con el nombre, la taza gira y la cámara se aleja hasta la portada */
+    const u=first?clamp(e/D):1,bb=io3(sm(.3,1,u)),bu=sm(0,.4,bb);
+    let theta=.5+(1-k)*1.4+sx*.18*bb,phi=L(L(.05,1.08,bb),.6,p)-sy*.06*bb;
+    const top=narrow?5.6:2.55,far=(narrow?11.5:7.2)-p*1.2+(1-k)*3,dist=top*Math.pow(far/top,bb);
+    tgt.set(0,L(1.24,.62,bb)+p*.3,0);
+    cam.position.set(tgt.x+dist*Math.sin(phi)*Math.sin(theta),tgt.y+dist*Math.cos(phi),tgt.z+dist*Math.sin(phi)*Math.cos(theta));
+    cam.up.set(-Math.sin(.5)*(1-bu),bu,-Math.cos(.5)*(1-bu)).normalize();cam.lookAt(tgt);
+    if(narrow)cam.setViewOffset(W,Hh,0,(Hh*.17-Hh*.25*p)*bb,W,Hh);else cam.setViewOffset(W,Hh,-W*.2*bb,-Hh*.2*p,W,Hh);
+    const introSpin=first?Math.PI*2*io3(sm(.22,1,u)):0,idle=calm?0:(first?Math.max(0,e-D):e)*.12;
+    all.position.y=(1-k)*1.2;all.rotation.y=(1-k)*-1.5+introSpin+idle+spinA;
+    sMats.forEach(m=>{m.uniforms.t.value=e;m.uniforms.o.value=k*(1-p*.6)*sm(.45,1,phi)});
     steam.children.forEach(s=>{s.quaternion.copy(cam.quaternion)});
     caps[0].style.setProperty('--o',(1-sm(.05,.45,p)).toFixed(3));
     if(cue)cue.style.opacity=1-sm(0,.1,p);
@@ -93,6 +99,7 @@ function cupScene(){
   }
   let fc=0,acc=0,lt=0;function loop(t){if(!live)return;frame(t);if(lt&&DPR>1){acc+=t-lt;if(++fc===40){if(acc/40>22){DPR=1;size()}fc=0;acc=0}}lt=t;requestAnimationFrame(loop)}
   window.__cup=p=>{go=true;t0=-1e6;frame(performance.now(),p)};
+  window.__intro=sec=>{live=false;const n=performance.now();t0=n-sec*1000;frame(n,0)};
 }
 
 /* ---------- carrusel 3D de productos ---------- */

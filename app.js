@@ -4,7 +4,10 @@ const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelecto
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* loader */
 function ready(){document.body.classList.add('ready')}
-if(root.classList.contains('loading')){
+if(root.classList.contains('loading')&&root.classList.contains('gl')&&!calm){
+  let done=false;const fin=()=>{if(done)return;done=true;sessionStorage.setItem('shanti','1');ready();root.classList.remove('loading')};
+  addEventListener('cupdone',fin);setTimeout(fin,12000);
+}else if(root.classList.contains('loading')){
   setTimeout(()=>{$('#loader').classList.add('out');sessionStorage.setItem('shanti','1');setTimeout(ready,300);setTimeout(()=>root.classList.remove('loading'),1150)},calm?100:2000);
 }else requestAnimationFrame(()=>requestAnimationFrame(ready));
 /* scroll suave */
